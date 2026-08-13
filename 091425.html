@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 11th Monthsary, Langga! 💖</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4b72;
+            --secondary: #ff85a2;
+            --bg-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 8px 32px 0 rgba(255, 75, 114, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Container Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px 20px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        /* Header Title */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Real-time Clock Section */
+        .clock-container {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid var(--secondary);
+        }
+
+        .clock-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        #time {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        #date {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .alarm-badge {
+            display: inline-block;
+            margin-top: 6px;
+            background: #fff0f3;
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Letter Note Box */
+        .note-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: left;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+            border-left: 4px solid var(--primary);
+        }
+
+        .note-box p {
+            margin-bottom: 12px;
+        }
+
+        .note-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Video / Music Button */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #ff4b72, #ff758c);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(255, 75, 114, 0.4);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-link:active {
+            transform: scale(0.98);
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: var(--primary);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- INAYOS NA POPUP CSS (Fix for Frame) --- */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Mas madilim para lutang ang popup */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px; /* Padding para hindi dikit sa gilid ng phone */
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-card {
+            background: white;
+            padding: 25px; /* Sapat na padding sa loob */
+            border-radius: 20px;
+            text-align: center;
+            
+            /* Eto ang fix: Responsive width at max-width */
+            width: 90%; /* Gumamit ng percentage */
+            max-width: 350px; /* Pero huwag lalagpas dito sa malaking screen */
+            
+            /* Siguraduhing kasya sa taas (para sa maiikling phone) */
+            max-height: 90vh; 
+            overflow-y: auto; /* Magkakaroon ng scrollbar sa LOOB kung sobrang haba ng text */
+
+            transform: scale(0.7);
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border: 2px solid var(--secondary);
+        }
+
+        .popup-overlay.active .popup-card {
+            transform: scale(1);
+        }
+
+        .popup-card h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            
+            /* Responsive font size para sa title */
+            font-size: calc(1.8rem + 1vw); 
+            margin-bottom: 15px;
+            word-wrap: break-word; /* Para hindi lumagpas ang mahabang salita */
+        }
+
+        .popup-card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .popup-card button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 75, 114, 0.3);
+            transition: background 0.3s;
+            width: 100%; /* Full width button sa mobile */
+            max-width: 200px; /* Pero huwag masyadong malapad */
+        }
+        
+        .popup-card button:active {
+            background: #e03e62;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Content Card -->
+    <div class="card">
+        <h1>Happy 11th Monthsary!</h1>
+        
+        <!-- Clock & Alarm Section -->
+        <div class="clock-container">
+            <div class="clock-title">Oras Ngayon</div>
+            <div id="time">00:00:00 AM</div>
+            <div id="date">Loading date...</div>
+            <div class="alarm-badge">⏰ Alarm Set: Aug 14, 2026 @ 2:29 PM</div>
+        </div>
+
+        <!-- Note Section -->
+        <div class="note-box">
+            <p>Hi <b>LANGGA ko</b>, Happy 11th Monthsarry po sa ating dalawa, thank you po kac palagi kang nanjan para sa akin, hindi ka nag sasawa at hindi mo din ako iniiwan.</p>
+            <p>Pasensya kana sa mga idinulot kong problema sayu ahhh, hindi man mapalitan ng sorry, eh pasensya at sorry pa din sa mga kung ano man po ang nagawa ko sayo.</p>
+            <p>And always remember iloveyouuusomuch po <b>LANGGA ko🥰😘💖</b>, Akin ka lng at sayo lang ako, pang habang buhay na tuh at walang iwanan ahhh🥰.</p>
+            <p>Iloveyouuusomuch po <b>LANGGA ko</b>, again Happy 11th Monthsarry po sa ating dalawa😘💖.</p>
+        </div>
+
+        <!-- Song / Video Link -->
+        <a href="https://youtu.be/waLrFL7XUpM?si=j5_cDx-d_pCtr3cA" target="_blank" class="btn-link">
+            <span>🎵 Panoorin / Pakinggan Ang Ating Kanta</span>
+        </a>
+    </div>
+
+    <!-- Popup Modal -->
+    <div class="popup-overlay" id="lovePopup">
+        <div class="popup-card">
+            <h2>ILOVEYOUUUSOMUCH! ❤️</h2>
+            <p id="popupMessage">Happy Monthsary, Langga! 😘</p>
+            <button onclick="closePopup()">I Love You Too! 💕</button>
+        </div>
+    </div>
+
+    <script>
+        // Real-Time Clock & Alarm Logic
+        let alarmTriggered = false;
+
+        function updateClock() {
+            const now = new Date();
+            
+            // Format Time
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // convert 0 to 12
+            
+            const timeString = `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+            document.getElementById('time').textContent = timeString;
+
+            // Format Date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('tl-PH', options);
+
+            // Alarm Logic: Check if Aug 14, 2026 2:29 PM
+            const currentYear = now.getFullYear();
+            const currentMonth = now.getMonth(); // 7 = August (0-indexed)
+            const currentDate = now.getDate();
+            const currentHours = now.getHours();
+            const currentMins = now.getMinutes();
+
+            if (currentYear === 2026 && currentMonth === 7 && currentDate === 14 && 
+                currentHours === 14 && currentMins === 29 && !alarmTriggered) {
+                
+                alarmTriggered = true;
+                triggerAlarm();
+            }
+        }
+
+        // Trigger Alarm Popup
+        function triggerAlarm() {
+            document.getElementById('popupMessage').textContent = "⏰ ALARM! It's Aug 14, 2026 - 2:29 PM! Happy Monthsary Langga! 🎉💖";
+            showPopup();
+        }
+
+        // Show Initial Popup after 1.5 seconds on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showPopup();
+            }, 1500);
+        });
+
+        function showPopup() {
+            document.getElementById('lovePopup').classList.add('active');
+        }
+
+        function closePopup() {
+            document.getElementById('lovePopup').classList.remove('active');
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Floating Hearts Animation Effect
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const icons = ['💖', '❤️', '💕', '💗', '🥰'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s"; // between 3s and 5s
+            heart.style.fontSize = Math.random() * 15 + 15 + "px";
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
